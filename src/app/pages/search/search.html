@@ -1,1 +1,51 @@
-<p>search works!</p>
+<div class="container mx-auto w-4xl">
+    <div class="mx-14 mt-10 border-2 border-blue-400 rounded-lg">
+
+        <div class="mt-10 text-center text-4xl font-bold">
+            <fa-icon [icon]="faTicket"></fa-icon>
+            Book Your Bus Ticket
+        </div>
+        <form>
+            <div class="p-8">
+                <div class="flex gap-4">
+                    <div class="flex-1">
+                        <label for="fromLocationId"
+                            class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">From</label>
+                        <select id="fromLocationId" name="fromLocationId"  [(ngModel)]="searchObj.fromLocationId"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                            <option selected>Select From Location</option>
+                            @for(location of locationList; track $index) {
+                                <option [value]="location.locationId">{{location.locationName}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="flex-1">
+                        <label for="toLocationId"
+                            class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Two</label>
+                        <select id="toLocationId" name="toLocationId" [(ngModel)]="searchObj.toLocationId"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                            <option selected>Select To Location</option>
+                            @for(location of locationList; track $index) {
+                                <option [value]="location.locationId">{{location.locationName}}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="my-6">
+                    <div class="w-[50%]">
+                        <label for="date" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Date
+                            of Journey</label>
+                        <input type="date" name="date" [(ngModel)]="searchObj.date"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" />
+                    </div>
+                </div>
+                <div class="text-center mt-10 mb-4">
+                    <a type="button" (click)="searchBus()" class="cursor-pointer rounded-lg bg-blue-700 px-8 py-5 text-md font-semibold text-white">
+                        <fa-icon [icon]="faSearch"></fa-icon>
+                        Search Buses
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

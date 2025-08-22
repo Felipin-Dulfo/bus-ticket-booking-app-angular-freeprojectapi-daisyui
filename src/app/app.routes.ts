@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { Search } from './pages/search/search';
+import { SearchComponent } from './pages/search/search';
 import { SearchResult } from './pages/search-result/search-result';
 import { BookTicket } from './pages/book-ticket/book-ticket';
 import { MyBookings } from './pages/my-bookings/my-bookings';
@@ -12,7 +12,7 @@ export const routes: Routes = [
     },
     {
         path: "search",
-        component: Search
+        component: SearchComponent
     },
     {
         path: "search-result",
