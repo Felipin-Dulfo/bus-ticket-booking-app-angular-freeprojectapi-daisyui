@@ -15,11 +15,11 @@ export const routes: Routes = [
         component: SearchComponent
     },
     {
-        path: "search-result/:fromLocation/:toLocation/:date",
+        path: "search-result/:from/:to/:date",
         component: SearchResult
     },
     {
-        path: "book-ticket",
+        path: "book-ticket/:scheduleId",
         component: BookTicket
     },
     {

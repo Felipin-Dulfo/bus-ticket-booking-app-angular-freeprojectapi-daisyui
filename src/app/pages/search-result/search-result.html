@@ -1,1 +1,83 @@
-<p>search-result works!</p>
+<div class="container mx-auto w-4xl">
+    <div class="flex my-5">
+        <h2 class="basis-1/2">Available Buses</h2>
+        <div class="basis-1/2 flex justify-end gap-x-4">
+            <button class="btn btn-outline btn-info">
+                Filter
+            </button>
+            <button class="btn btn-outline btn-info">
+                Sort
+            </button>
+        </div>
+    </div>
+
+    <div>
+        @for(item of searchData; track $index) {
+            <div class="card rounded-xl shadow-xl mt-5 bg-white">
+                <div class="card-body">
+                    <div class="grid grid-cols-12 items-center justify-center">
+                        <div class="col-span-3">
+                            <h5 class="card-title">
+                                <i class="fa fa-bus mr-1"></i>
+                                {{item.busName}}
+                            </h5>
+                            <p class="text-gray-600 mb-0 mt-2">
+                                <i class="fa fa-bed mr-1"></i>AC Sleeper
+                            </p>
+                            <div class="mt-2">
+                                <span class="badge bg-success">
+                                    <i class="fa fa-star mr-1"></i>4.5
+                                </span>
+                                <span class="badge bg-info ml-1">
+                                    <i class="fa fa-random mr-1"></i>Fast
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-span-2">
+                            <p class="mb-0 text-gray-600">Departure</p>
+                            <h6 class="mb-0">
+                                <i class="fa fa-clock-o mr-1"></i>
+                                {{item.departureTime | date:'HH:mm:ss'}}
+                            </h6>
+                        </div>
+
+                        <div class="col-span-2">
+                            <p class="mb-0 text-gray-600">Duration</p>
+                            <h6 class="mb-0">
+                                <i class="fa fa-clock-o mr-1"></i>
+                            </h6>
+                        </div>
+
+                        <div class="col-span-2">
+                            <p class="mb-0 text-gray-600">Arrival</p>
+                            <h6 class="mb-0">
+                                <i class="fa fa-clock-o mr-1"></i>
+                                {{item.arrivalTime | date:'HH:mm:ss'}}
+                            </h6>
+                        </div>
+
+                        <div class="col-span-2">
+                            <p class="mb-0 text-gray-600">Price</p>
+                            <h6 class="mb-0">
+                                <i class="fa fa-money mr-1"></i>
+                                {{item.price}}
+                            </h6>
+                            <small class="text-success">
+                                <i class="fa fa-usd mr-1"></i>Best Price
+                            </small>
+                        </div>
+
+                        <div class="col-span-1">            
+                            <button [routerLink]="['/book-ticket',item.scheduleId]" class="btn btn-outline btn-info">
+                                <i class="fa fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>
