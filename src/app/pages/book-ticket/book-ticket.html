@@ -1,5 +1,6 @@
 <!-- Seat Selection Section -->
 <div class="container container mx-auto w-4xl my-5">
+<!-- <div class="container mx-auto my-10 px-4"> -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Bus Details -->
         <div class="lg:col-span-12">
@@ -30,7 +31,7 @@
         </div>
 
         <!-- Seat Layout -->
-        <div class="lg:col-span-8">
+        <div class="lg:col-span-6">
             <div class="bg-white shadow rounded-2xl p-6">
                 <div class="flex justify-between items-center mb-6">
                     <h5 class="text-lg font-semibold">Select Seats</h5>
@@ -66,10 +67,16 @@
                         </ng-container> -->
 
                         @for (item of seatNoList; track $index) {
-                        <div
-                            class="cursor-pointer rounded-lg py-5 text-center transition bg-gray-100 hover:bg-blue-100 bg-gray-100 hover:bg-blue-100">
-                            <span>{{ item }}</span>
-                        </div>
+                        <!-- <div class="cursor-pointer rounded-lg py-5 text-center transition bg-gray-100 hover:bg-blue-100 bg-gray-100 hover:bg-blue-100">
+                                    <span (click)="onSelect(item)">{{ item }}</span>
+                                </div> -->
+                        <!-- <div> -->
+                        <span (click)="onSelect(item)" [class]="checkIfSeatIsSelected(item) ? 
+                            'cursor-pointer rounded-lg py-3 text-center transition bg-blue-600 text-white':
+                            'cursor-pointer rounded-lg py-3 text-center transition bg-gray-100 hover:bg-blue-100'">
+                            {{ item }}
+                        </span>
+                        <!-- </div> -->
                         }
                     </div>
                 </div>
@@ -78,7 +85,7 @@
 
 
         <!-- Booking Summary -->
-        <div class="lg:col-span-4">
+        <div class="lg:col-span-6">
             <div class="bg-white shadow rounded-2xl p-6">
                 <h5 class="text-lg font-semibold mb-6">Booking Summary</h5>
 
@@ -101,20 +108,21 @@
                         </ng-template> -->
 
                         @if (selectedSeatArray.length === 0) {
-                            <p class="text-gray-500 mb-0">No seats selected</p>
+                        <p class="text-gray-500 mb-0">No seats selected</p>
                         } @else {
-                            <div class="selected-seat-tags">
-                                @for (item of selectedSeatArray; track $index) {
-                                    <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm mr-2 mb-2">{{item}}</span>
-                                }
-                            </div>
+                        <div class="selected-seat-tags grid grid-cols-8">
+                            @for (item of selectedSeatArray; track $index) {
+                            <span                               
+                                class="bg-blue-600 text-white py-1 rounded-full text-sm mr-2 mb-2 text-center">{{item.seatNo}}</span>
+                            }
+                        </div>
                         }
 
                     </div>
                 </div>
 
                 <!-- Contact Details -->
-                <!-- <div class="mb-6">
+                <div class="mb-6">
                     <h6 class="text-base font-medium mb-3">Passenger Details</h6>
                     <ng-container *ngIf="selectedSeatArray.length > 0; else noPassengers">
                         <div *ngFor="let seat of selectedSeatArray; let i = index; track trackSeat"
@@ -164,7 +172,7 @@
                     <ng-template #noPassengers>
                         <p class="text-gray-500 text-sm">No passenger details to enter. Please select a seat.</p>
                     </ng-template>
-                </div> -->
+                </div>
 
                 <!-- <button [disabled]="selectedSeatArray.length == 0"
                     class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
