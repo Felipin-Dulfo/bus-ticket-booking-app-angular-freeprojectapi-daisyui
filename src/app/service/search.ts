@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { IScheduleData } from '../model/model';
+import { Booking, IScheduleData } from '../model/model';
 
 @Injectable({
   providedIn: 'root'
@@ -20,6 +20,14 @@ export class SearchService {
 
   getBusScheduleById(scheduleId: number) : Observable<IScheduleData> {
     return this.http.get<IScheduleData>(`${this.apiUrl}GetBusScheduleById?id=${scheduleId}`);
+  }
+
+  createNewBooking(obj: Booking) {
+    return this.http.post(`${this.apiUrl}PostBusBooking`,obj);
+  }
+
+  getBookedSeats(scheduleId: number) {
+    return this.http.get(`${this.apiUrl}getBookedSeats?shceduleId=${scheduleId}`)
   }
   
 }

@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { SearchService } from '../../service/search';
-import { BusBookingPassenger, IScheduleData } from '../../model/model';
+import { Booking, BusBookingPassenger, IScheduleData } from '../../model/model';
 import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-book-ticket',
-  imports: [DatePipe],
+  imports: [DatePipe, FormsModule],
   templateUrl: './book-ticket.html',
   styleUrl: './book-ticket.css'
 })
@@ -16,12 +17,18 @@ export class BookTicket {
   scheduleData!: IScheduleData;
   seatNoList: number[] = [];
   selectedSeatArray: BusBookingPassenger[] = [];
+  bookTicketObj: Booking = new Booking();
+  bookedSeatList: number[] = [];
 
   constructor() {
     this.activatedRoute.params.subscribe((params) => {
       // debugger;
       const scheduleId = params['scheduleId'];
+      this.bookTicketObj.custId = 10391;
+      this.bookTicketObj.scheduleId = scheduleId;
+      this.bookTicketObj.bookingDate = new Date();
       this.getBusDetails(scheduleId);
+      this.getBookedSeats(scheduleId);
     });
   }
 
@@ -34,6 +41,12 @@ export class BookTicket {
     })
   }
 
+  getBookedSeats(scheduleId: number) {
+    this.searchService.getBookedSeats(scheduleId).subscribe((res:any) => {
+      this.bookedSeatList = res;
+    })
+  }
+
   checkIfSeatIsSelected(seatNo: number) {
     const check = this.selectedSeatArray.find(m => m.seatNo == seatNo);
     if (check) {
@@ -43,12 +56,21 @@ export class BookTicket {
     }
   }
 
+  checkIfBooked(seatNo: number) {
+    const check = this.bookedSeatList.find(m => m == seatNo);
+    if (check) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   onSelect(seatNo: number) {
 
-    const isExistIndex = this.selectedSeatArray.findIndex(m=>m.seatNo == seatNo);
+    const isExistIndex = this.selectedSeatArray.findIndex(m => m.seatNo == seatNo);
 
     if (isExistIndex != -1) {
-      this.selectedSeatArray.splice(isExistIndex,1);
+      this.selectedSeatArray.splice(isExistIndex, 1);
     } else {
       const newPassengerData: BusBookingPassenger = {
         seatNo: seatNo,
@@ -60,5 +82,12 @@ export class BookTicket {
       }
       this.selectedSeatArray.push(newPassengerData);
     }
+  }
+
+  bookTicket() {
+    this.bookTicketObj.busBookingPassengers = this.selectedSeatArray;
+    this.searchService.createNewBooking(this.bookTicketObj).subscribe((res: any) => {
+      alert("Ticket Booked Success");
+    })
   }
 }

@@ -1,6 +1,6 @@
 <!-- Seat Selection Section -->
-<div class="container container mx-auto w-4xl my-5">
-<!-- <div class="container mx-auto my-10 px-4"> -->
+<div class="container container mx-auto w-5xl my-5">
+    <!-- <div class="container mx-auto my-10 px-4"> -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Bus Details -->
         <div class="lg:col-span-12">
@@ -31,7 +31,7 @@
         </div>
 
         <!-- Seat Layout -->
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-5">
             <div class="bg-white shadow rounded-2xl p-6">
                 <div class="flex justify-between items-center mb-6">
                     <h5 class="text-lg font-semibold">Select Seats</h5>
@@ -67,16 +67,18 @@
                         </ng-container> -->
 
                         @for (item of seatNoList; track $index) {
-                        <!-- <div class="cursor-pointer rounded-lg py-5 text-center transition bg-gray-100 hover:bg-blue-100 bg-gray-100 hover:bg-blue-100">
-                                    <span (click)="onSelect(item)">{{ item }}</span>
-                                </div> -->
-                        <!-- <div> -->
-                        <span (click)="onSelect(item)" [class]="checkIfSeatIsSelected(item) ? 
-                            'cursor-pointer rounded-lg py-3 text-center transition bg-blue-600 text-white':
-                            'cursor-pointer rounded-lg py-3 text-center transition bg-gray-100 hover:bg-blue-100'">
-                            {{ item }}
-                        </span>
-                        <!-- </div> -->
+                            @if (checkIfBooked(item)) {
+                                <span (click)="onSelect(item)" [class]="checkIfSeatIsSelected(item) ? 
+                                    'cursor-pointer rounded-lg py-3 text-center transition bg-blue-600 text-white':
+                                    'cursor-pointer rounded-lg py-3 text-center transition bg-gray-100 hover:bg-blue-100'">
+                                    {{ item }}
+                                </span>  
+                            } @else {
+                                <span class="cursor-pointer rounded-lg py-3 text-center bg-gray-100 disabled">
+                                    {{ item }}
+                                </span>                                  
+                            }
+                    
                         }
                     </div>
                 </div>
@@ -85,7 +87,7 @@
 
 
         <!-- Booking Summary -->
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-7">
             <div class="bg-white shadow rounded-2xl p-6">
                 <h5 class="text-lg font-semibold mb-6">Booking Summary</h5>
 
@@ -112,7 +114,7 @@
                         } @else {
                         <div class="selected-seat-tags grid grid-cols-8">
                             @for (item of selectedSeatArray; track $index) {
-                            <span                               
+                            <span
                                 class="bg-blue-600 text-white py-1 rounded-full text-sm mr-2 mb-2 text-center">{{item.seatNo}}</span>
                             }
                         </div>
@@ -124,61 +126,81 @@
                 <!-- Contact Details -->
                 <div class="mb-6">
                     <h6 class="text-base font-medium mb-3">Passenger Details</h6>
-                    <ng-container *ngIf="selectedSeatArray.length > 0; else noPassengers">
-                        <div *ngFor="let seat of selectedSeatArray; let i = index; track trackSeat"
-                            class="bg-gray-50 border rounded-xl p-4 mb-4">
-                            <div class="flex items-center mb-3">
-                                <span class="bg-gray-400 text-white text-xs px-2 py-1 rounded mr-2">Seat {{ seat.seatNo
-                                    }}</span>
-                                <button type="button" class="ml-auto text-red-500 hover:text-red-700"
-                                    (click)="selectedSeatArray.splice(i,1)" title="Remove Passenger">
-                                    <i class="bi bi-x-lg"></i>
-                                </button>
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <div>
-                                    <label for="passengerName{{i}}" class="block text-sm font-medium">Name <span
-                                            class="text-red-500">*</span></label>
-                                    <input type="text" id="passengerName{{i}}" [(ngModel)]="seat.passengerName"
-                                        class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="Enter Name"
-                                        required>
-                                </div>
-                                <div>
-                                    <label for="passengerAge{{i}}" class="block text-sm font-medium">Age <span
-                                            class="text-red-500">*</span></label>
-                                    <input type="number" id="passengerAge{{i}}" [(ngModel)]="seat.age"
-                                        class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="Enter Age"
-                                        min="1" max="120" required>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium">Gender <span
-                                            class="text-red-500">*</span></label>
-                                    <div class="flex space-x-4 mt-2">
-                                        <label class="flex items-center space-x-1">
-                                            <input type="radio" class="form-radio" [name]="'gender'+i" value="Male"
-                                                [(ngModel)]="seat.gender">
-                                            <span>Male</span>
-                                        </label>
-                                        <label class="flex items-center space-x-1">
-                                            <input type="radio" class="form-radio" [name]="'gender'+i" value="Female"
-                                                [(ngModel)]="seat.gender">
-                                            <span>Female</span>
-                                        </label>
+
+                    <!-- <ng-container *ngIf="selectedSeatArray.length > 0; else noPassengers"> -->
+
+                        @if (selectedSeatArray.length > 0) {
+
+                            @for (item of selectedSeatArray; track $index) {
+                                <div class="bg-gray-50 border border-gray-500/10 rounded-xl p-4 mb-4">
+                                    
+                                    <div class="flex items-center mb-3">
+                                        <span class="bg-gray-400 text-white text-xs px-2 py-1 rounded mr-2">
+                                            Seat {{ item.seatNo }}
+                                        </span>
+                                        
+                                        <button type="button" class="ml-auto text-red-500 hover:text-red-700" 
+                                        (click)="selectedSeatArray.splice($index,1)" title="Remove Passenger">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
                                     </div>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                        <div class="col-span-2">
+                                            <label for="passengerName{{$index}}" class="block text-sm font-medium">Name <span class="text-red-500">*</span></label>
+                                        
+                                            <input type="text" id="passengerName{{$index}}" [(ngModel)]="item.passengerName" class="w-full border rounded-lg px-3 py-2 text-sm mt-2" placeholder="Enter Name" required>
+                                        </div>
+
+                                        <div class="col-span-2 flex gap-4">
+                                            <div>
+                                                <label for="passengerAge{{$index}}" class="block text-sm font-medium">Age <span class="text-red-500">*</span></label>                                            
+                                                <input type="number" id="passengerAge{{$index}}" [(ngModel)]="item.age" class="w-full border rounded-lg px-3 py-2 text-sm mt-2" placeholder="Enter Age" min="1" max="120" required>
+                                            </div>
+
+                                            <div>
+                                                <label class="block text-sm font-medium">Gender <span class="text-red-500">*</span></label>
+                                                <div class="flex space-x-4 mt-2">
+                                                    <label class="flex items-center space-x-1">                                        
+                                                    
+                                                    <input type="radio" class="form-radio" [name]="'gender'+$index" value="Male" [(ngModel)]="item.gender">
+                                                    <span>Male</span>
+                                                    
+                                                    </label>
+
+                                                    <label class="flex items-center space-x-1">
+                                                        <input type="radio" class="form-radio" [name]="'gender'+$index" value="Female" [(ngModel)]="item.gender">
+                                                        <span>Female</span>
+                                                    </label>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
                                 </div>
-                            </div>
-                        </div>
-                    </ng-container>
-                    <ng-template #noPassengers>
+                            }
+
+                        } @else {
+                            <p class="text-gray-500 text-sm">No passenger details to enter. Please select a seat.</p>
+                        }
+                        
+
+                    <!-- </ng-container> -->
+
+                    <!-- <ng-template #noPassengers>
                         <p class="text-gray-500 text-sm">No passenger details to enter. Please select a seat.</p>
-                    </ng-template>
+                    </ng-template> -->
+
                 </div>
 
-                <!-- <button [disabled]="selectedSeatArray.length == 0"
+                <button [disabled]="selectedSeatArray.length == 0"
                     class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                     (click)="bookTicket()">
                     <i class="bi bi-credit-card mr-2"></i>Book Ticket
-                </button> -->
+                </button>
+
             </div>
         </div>
     </div>

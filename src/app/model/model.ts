@@ -40,12 +40,20 @@ export interface IScheduleData {
   totalSeats: number
 }
 
-export interface IBooking {
-  bookingId: number
-  custId: number
-  bookingDate: string
-  scheduleId: number
-  busBookingPassengers: BusBookingPassenger[]
+export class Booking {
+  bookingId: number;
+  custId: number;
+  bookingDate: Date;
+  scheduleId: number;
+  busBookingPassengers: BusBookingPassenger[];
+
+  constructor() {
+    this.bookingId = 0;
+    this.custId = 0;
+    this.bookingDate = new Date();
+    this.scheduleId = 0;
+    this.busBookingPassengers = [];
+  }
 }
 
 export class BusBookingPassenger {
