@@ -14,7 +14,6 @@ export class SearchService {
   constructor() {}
 
   searchBus(fromId: string, toId: string, date: string) {
-    // return this.http.get("https://api.freeprojectapi.com/api/BusBooking/searchBus2?fromLocation="+fromId+"&toLocation="+toId+"&travelDate="+date+"");
     return this.http.get(`${this.apiUrl}searchBus2?fromLocation=${fromId}&toLocation=${toId}&travelDate=${date}`);
   } 
 

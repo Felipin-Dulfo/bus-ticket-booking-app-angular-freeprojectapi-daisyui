@@ -19,7 +19,7 @@ export class SearchResult {
     // Access route parameters
     this.activatedRoute.params.subscribe((params) => {
       // debugger;
-      this.searchObj.fromLocationId = params['from']; 
+      this.searchObj.fromLocationId = params['from'];
       this.searchObj.toLocationId = params['to'];
       this.searchObj.date = params['date'];
       this.getSearchResult();
@@ -27,7 +27,7 @@ export class SearchResult {
   }
 
   getSearchResult() {
-    this.searchService.searchBus(this.searchObj.fromLocationId, this.searchObj.toLocationId, this.searchObj.date).subscribe((res:any)=>{
+    this.searchService.searchBus(this.searchObj.fromLocationId, this.searchObj.toLocationId, this.searchObj.date).subscribe((res: any) => {
       this.searchData = res;
       // debugger;
     })

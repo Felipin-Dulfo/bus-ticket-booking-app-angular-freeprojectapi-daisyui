@@ -47,7 +47,7 @@ export class BookTicket {
     })
   }
 
-  checkIfSeatIsSelected(seatNo: number) {
+  isSeatSelected(seatNo: number) {
     const check = this.selectedSeatArray.find(m => m.seatNo == seatNo);
     if (check) {
       return true;
@@ -56,7 +56,7 @@ export class BookTicket {
     }
   }
 
-  checkIfBooked(seatNo: number) {
+  isSeatAvailable(seatNo: number) {
     const check = this.bookedSeatList.find(m => m == seatNo);
     if (check) {
       return true;
@@ -86,8 +86,13 @@ export class BookTicket {
 
   bookTicket() {
     this.bookTicketObj.busBookingPassengers = this.selectedSeatArray;
-    this.searchService.createNewBooking(this.bookTicketObj).subscribe((res: any) => {
-      alert("Ticket Booked Success");
-    })
+    // Insert to db
+    // this.searchService.createNewBooking(this.bookTicketObj).subscribe((res: any) => {
+    //   alert("Ticket Booked Success");
+    // })
+    console.log(this.selectedSeatArray);
+    console.log("Separator");
+    console.log(this.bookTicketObj.busBookingPassengers);
+
   }
 }
