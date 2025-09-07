@@ -1,0 +1,22 @@
+<div class="grid grid-cols-3 gap-4">
+    <app-drop-down [control]="regionSelectedControl" [options]="regions" [optionsProps]="['region_name']"
+        placeholder="Select Region" (selectionChange)="onRegionChange()">
+    </app-drop-down>
+
+    <app-drop-down [control]="provinceSelectedControl" [options]="provinces" [optionsProps]="['name']"
+        placeholder="Select Province" (selectionChange)="onProvinceChange()">
+    </app-drop-down>
+
+    <app-drop-down [control]="municipalitySelectedControl" [options]="municipalities" [optionsProps]="['name']"
+        placeholder="Select Municipality" (selectionChange)="onMunicipalityChange()">
+    </app-drop-down>
+
+    <app-drop-down [control]="barangaySelectedControl" [options]="barangays" [optionsProps]="['name']"
+        placeholder="Select Barangay">
+    </app-drop-down>
+
+    <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Street</mat-label>
+        <input type="text" matInput [formControl]="streetInputControl" />
+    </mat-form-field>
+</div>

@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ISearchBus, Search } from '../../model/model';
-import { SearchService } from '../../service/search';
+import { SearchService } from '../../services/search';
 import { DatePipe } from '@angular/common';
 @Component({
   selector: 'app-search-result',

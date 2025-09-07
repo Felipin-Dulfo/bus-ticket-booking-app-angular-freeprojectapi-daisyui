@@ -1,0 +1,18 @@
+<mat-form-field appearance="outline" class="w-full">
+    <mat-select [formControl]="control()" (selectionChange)="onSelectionChange($event)">
+        <mat-option value="">{{ placeholder() }}</mat-option>
+
+        @for (option of options(); track option) {
+        <mat-option [value]="propToBeBinded() ? option[propToBeBinded()!] : option">
+
+            @for (prop of optionsProps(); let i = $index; track i) {
+            <span>{{ option[prop] }}</span>
+            @if (i !== optionsProps().length - 1) {
+            <span> - </span>
+            }
+            }
+
+        </mat-option>
+        }
+    </mat-select>
+</mat-form-field>

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { SearchService } from '../../service/search';
+import { SearchService } from '../../services/search';
 import { Booking, BusBookingPassenger, IScheduleData } from '../../model/model';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
