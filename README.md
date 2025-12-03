@@ -4,7 +4,7 @@ A modern and feature-rich **Angular 20** application for searching
 buses, selecting seats, and managing bookings --- powered by
 **Firebase** and beautifully styled with **DaisyUI**.
 
-## 🚀 Overview
+## Overview
 
 The **Bus Booking System** is a complete ticket-booking platform built
 with Angular 20, TypeScript, Firebase Authentication, and Firestore.
@@ -12,54 +12,54 @@ Users can search for buses, select seats visually, authenticate
 securely, and manage their bookings --- all within a fast and responsive
 UI.
 
-### ✨ Key Features
+### Key Features
 
--   Secure Authentication -- Email/password & Google sign-in\
--   Bus Search System -- Filter by origin, destination, and date\
--   Seat Selection UI -- Visual seat availability indicators\
--   Booking Management -- View, track, and manage all bookings\
--   DaisyUI + Tailwind CSS -- Modern and responsive styling\
+-   Secure Authentication -- Email/password & Google sign-in
+-   Bus Search System -- Filter by origin, destination, and date
+-   Seat Selection UI -- Visual seat availability indicators
+-   Booking Management -- View, track, and manage all bookings
+-   DaisyUI + Tailwind CSS -- Modern and responsive styling
 -   Complete Location Selector -- Region → Province → Municipality →
-    Barangay\
+    Barangay
 -   Firebase Integration -- Authentication + Firestore storage
 
-## ✨ Features
+## Features
 
 ### Core Functionality
 
--   Full authentication flow\
--   Bus search with filters\
--   Interactive seat selection UI\
--   Booking management dashboard\
+-   Full authentication flow
+-   Bus search with filters
+-   Interactive seat selection UI
+-   Booking management dashboard
 -   Fully responsive layout
 
 ### Technical Features
 
--   Angular 20 + TypeScript\
--   Firebase Authentication\
--   Firestore Database\
--   DaisyUI (Tailwind CSS)\
--   Angular Material\
+-   Angular 20 + TypeScript
+-   Firebase Authentication
+-   Firestore Database
+-   DaisyUI (Tailwind CSS)
+-   Angular Material
 -   Reactive Forms
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Primary Technologies
 
--   Angular 20\
--   TypeScript\
--   DaisyUI + Tailwind CSS\
--   Angular Material\
--   Firebase Authentication\
+-   Angular 20
+-   TypeScript
+-   DaisyUI + Tailwind CSS
+-   Angular Material
+-   Firebase Authentication
 -   Firebase Firestore
 
-## 📦 Installation
+## Installation
 
 ### Prerequisites
 
--   Node.js\
--   npm or yarn\
--   Angular CLI\
+-   Node.js
+-   npm or yarn
+-   Angular CLI
 -   Firebase project
 
 ### Quick Start
@@ -71,7 +71,7 @@ npm install
 ng serve
 ```
 
-## 🎯 Usage
+## Usage
 
 ### Searching for Buses
 
@@ -85,14 +85,37 @@ searchService.searchBuses(criteria).subscribe(...)
 searchService.createNewBooking(booking).subscribe(...)
 ```
 
-## 📁 Project Structure
+## Project Structure
 
-(Structure omitted for brevity --- included in full version earlier.)
+bus-booking/
+├── src/
+│   ├── app/
+│   │   ├── components/          
+│   │   │   ├── auth/             
+│   │   │   ├── dashboard/        
+│   │   │   ├── shared/           
+│   │   │   └── welcome-page/
+│   │   ├── pages/                
+│   │   │   ├── book-ticket/      
+│   │   │   ├── my-bookings/      
+│   │   │   ├── search/           
+│   │   │   └── search-result/    
+│   │   ├── model/                
+│   │   ├── services/             
+│   │   ├── app.config.ts         
+│   │   ├── app.routes.ts         
+│   │   ├── app.html              
+│   │   └── app.ts                
+│   ├── assets/                   
+│   ├── environments/             
+│   ├── styles.css                
+│   └── custom-theme.scss         
+├── public/
+│   └── philippine_provinces_cities_municipalities_and_barangays_2019v2.json
+├── angular.json                  
+├── package.json                  
+├── tsconfig.json                 
+├── .editorconfig                 
+├── .gitignore                    
+└── README.md   
 
-## 🤝 Contributing
-
-Pull requests are welcome.
-
-## 📝 License
-
-MIT License
