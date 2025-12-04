@@ -1,7 +1,7 @@
 # 🚌 Bus Booking System
 
 A modern and feature-rich **Angular 20** application for searching
-buses, selecting seats, and managing bookings --- powered by
+buses, selecting seats, and managing bookings powered by
 **Firebase** and beautifully styled with **DaisyUI**.
 
 ## Overview
